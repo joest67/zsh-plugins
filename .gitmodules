@@ -1,0 +1,3 @@
+[submodule "plugins/gi/gitignore"]
+	path = plugins/gi/gitignore
+	url = https://github.com/github/gitignore.git
