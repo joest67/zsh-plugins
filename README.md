@@ -44,13 +44,34 @@ zinit light yourusername/zsh-plugins
 
 ### Usage
 
-#### Copy gitignore template
+#### Copy single template
 
 ```zsh
 gi python .                    # Copy Python.gitignore to current directory
 gi python /path/to/project     # Copy to specified directory
-gi node ~/projects/my-app      # Copy Node.gitignore
-gi rust ./backend              # Copy Rust.gitignore
+```
+
+#### Merge multiple templates
+
+```zsh
+gi python Autotools .          # Merge Python + Autotools to current directory
+gi python Node JetBrains ~/proj  # Merge 3 templates to ~/proj
+gi Go Rust macOS ./backend     # Merge Go, Rust, and macOS templates
+```
+
+#### Overwrite existing files
+
+If `.gitignore` already exists, you will be prompted for confirmation:
+
+```zsh
+gi python .                    # Prompts: "Overwrite? [y/N]: "
+```
+
+Use `-f` or `--force` to skip confirmation (useful for scripts):
+
+```zsh
+gi -f python .                 # Force overwrite without confirmation
+gi --force python Node .       # Force overwrite with multiple templates
 ```
 
 #### List available templates
